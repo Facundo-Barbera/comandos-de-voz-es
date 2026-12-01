@@ -2,6 +2,8 @@
 
 Reconocimiento de 20 comandos de voz en español (MSWC) con una CNN sobre log-mel, comparada con variantes que usan un autoencoder de reducción de ruido, evaluadas con ruido de fondo de ESC-50.
 
+El reporte está en [report.pdf](report.pdf).
+
 ## Instalación
 
 ```
