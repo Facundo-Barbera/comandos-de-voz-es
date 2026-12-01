@@ -8,7 +8,7 @@ from src.config import MODELS_DIR, SEED, SILENCE
 from src.data import add_fixed_noise, mix, random_noise, time_shift
 from src.features import LogMel
 from src.model import (ReconstructionLoss, build_autoencoder, build_finetune_model, build_frozen_model,
-                       build_joint_model)
+                       build_base_model, build_joint_model)
 
 MODELS = ["joint", "frozen", "finetune"]
 LAMBDA = 0.3
@@ -121,6 +121,8 @@ def train_model(name, x_train, y_train, x_dev, y_dev, noise, epochs=None, out_di
 def load_model(name, models_dir=MODELS_DIR):
     if name == "joint":
         model = build_joint_model()
+    elif name == "base":
+        model = build_base_model()
     else:
         model = {"frozen": build_frozen_model, "finetune": build_finetune_model}[name](build_autoencoder())
     model.load_weights(models_dir / f"{name}.weights.h5")

@@ -41,6 +41,11 @@ def build_joint_model(logmel=None):
     return keras.Model(audio, {"label": classifier(latent), "reconstruction": decoder(latent)}, name="joint")
 
 
+def build_base_model(logmel=None):
+    audio, latent = encoder(logmel)
+    return keras.Model(audio, {"label": classifier(latent)}, name="base")
+
+
 def build_autoencoder(logmel=None):
     audio, latent = encoder(logmel)
     return keras.Model(audio, {"reconstruction": decoder(latent)}, name="autoencoder")
